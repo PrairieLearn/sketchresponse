@@ -1,5 +1,15 @@
 # @prairielearn/sketchresponse
 
+## 0.4.0
+
+### Minor Changes
+
+- 76c504d: Add opt-in host MathJax 4 drawing tags with `tag.mathjax`, preserving literal SVG text by default and existing explicit KaTeX support. Wait for host startup, retain rendered contents across redraws, recover failed content on later renders, and remeasure tags after visibility or font changes. Python drawing conversion preserves ordinary tags across all tool state formats, and solution annotations toggle with their overlay geometry, including newly mounted tags.
+
+### Patch Changes
+
+- 0b9d874: Fix spline and polyline tools extending the last pre-drawn curve from the initial state: the first click after loading now starts a new curve.
+
 ## 0.3.1
 
 ### Patch Changes
