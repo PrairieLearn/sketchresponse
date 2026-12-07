@@ -1,0 +1,275 @@
+{
+  "apiVersion": "0.1",
+  "meta": {
+    "config": {
+      "width": 800,
+      "height": 450,
+      "xrange": [-4, 4],
+      "yrange": [-2.25, 2.25],
+      "readonly": true,
+      "plugins": [
+        {
+          "name": "axes",
+          "id": "axes"
+        },
+        {
+          "name": "horizontal-line",
+          "id": "guide",
+          "color": "#a0a0a0",
+          "dashStyle": "dashed"
+        },
+        {
+          "name": "vertical-line",
+          "id": "construction",
+          "color": "#999999",
+          "dashStyle": "dotted"
+        },
+        {
+          "name": "line-segment",
+          "id": "segment",
+          "color": "#d17b0f",
+          "dashStyle": "dashed",
+          "arrowHead": {
+            "length": 10,
+            "base": 6
+          }
+        },
+        {
+          "name": "spline",
+          "id": "curve",
+          "color": "#1565c0",
+          "strokeWidth": 3
+        },
+        {
+          "name": "point",
+          "id": "points",
+          "color": "#1565c0",
+          "size": 12,
+          "tag": {
+            "xoffset": 10,
+            "yoffset": -12,
+            "align": "start"
+          }
+        }
+      ]
+    },
+    "dataVersions": {
+      "guide": "0.1",
+      "construction": "0.1",
+      "segment": "0.1",
+      "curve": "0.1",
+      "points": "0.1",
+      "$__history": "0.1"
+    }
+  },
+  "data": {
+    "guide": [
+      {
+        "y": 225
+      }
+    ],
+    "construction": [],
+    "segment": [
+      {
+        "x": 120,
+        "y": 330
+      },
+      {
+        "x": 680,
+        "y": 110
+      }
+    ],
+    "curve": [
+      [
+        {
+          "x": 120,
+          "y": 330
+        },
+        {
+          "x": 300,
+          "y": 120
+        },
+        {
+          "x": 500,
+          "y": 250
+        },
+        {
+          "x": 680,
+          "y": 110
+        }
+      ],
+      []
+    ],
+    "points": [
+      {
+        "x": 120,
+        "y": 330,
+        "tag": "A"
+      },
+      {
+        "x": 680,
+        "y": 110,
+        "tag": "B"
+      }
+    ],
+    "$__history": {
+      "undoStack": [
+        {
+          "points": {
+            "0": [
+              {
+                "x": 120,
+                "y": 330,
+                "tag": "A"
+              }
+            ],
+            "_t": "a"
+          }
+        },
+        {
+          "segment": {
+            "0": [
+              {
+                "x": 120,
+                "y": 330
+              }
+            ],
+            "_t": "a"
+          }
+        },
+        {
+          "segment": {
+            "1": [
+              {
+                "x": 600,
+                "y": 110
+              }
+            ],
+            "_t": "a"
+          }
+        },
+        {
+          "curve": {
+            "0": [
+              [
+                {
+                  "x": 120,
+                  "y": 330
+                }
+              ]
+            ],
+            "_t": "a"
+          }
+        },
+        {
+          "curve": {
+            "0": {
+              "1": [
+                {
+                  "x": 300,
+                  "y": 160
+                }
+              ],
+              "_t": "a"
+            },
+            "_t": "a"
+          }
+        },
+        {
+          "curve": {
+            "0": {
+              "2": [
+                {
+                  "x": 500,
+                  "y": 250
+                }
+              ],
+              "_t": "a"
+            },
+            "_t": "a"
+          }
+        },
+        {
+          "curve": {
+            "0": {
+              "3": [
+                {
+                  "x": 680,
+                  "y": 110
+                }
+              ],
+              "_t": "a"
+            },
+            "_t": "a"
+          }
+        },
+        {
+          "curve": {
+            "1": [[]],
+            "_t": "a"
+          }
+        },
+        {
+          "construction": {
+            "0": [
+              {
+                "x": 400
+              }
+            ],
+            "_t": "a"
+          }
+        },
+        {
+          "points": {
+            "1": [
+              {
+                "x": 600,
+                "y": 110,
+                "tag": "B"
+              }
+            ],
+            "_t": "a"
+          }
+        },
+        {
+          "curve": {
+            "0": {
+              "1": {
+                "y": [160, 120]
+              },
+              "_t": "a"
+            },
+            "_t": "a"
+          }
+        },
+        {
+          "segment": {
+            "1": {
+              "x": [600, 680]
+            },
+            "_t": "a"
+          },
+          "points": {
+            "1": {
+              "x": [600, 680]
+            },
+            "_t": "a"
+          }
+        },
+        {
+          "construction": {
+            "_t": "a",
+            "_0": [
+              {
+                "x": 400
+              },
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "redoStack": []
+    }
+  }
+}

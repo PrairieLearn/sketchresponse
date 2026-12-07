@@ -76,8 +76,8 @@ export default class Polyline extends BasePlugin {
       this.drawEnd(id);
     });
     // Runs after the state manager has loaded the initial state
-    this.app.__messageBus.on('loadInitialState', () => {
-      this.closeInitialShapes();
+    this.app.__messageBus.on('loadInitialState', (restoringState) => {
+      if (!restoringState) this.closeInitialShapes();
     });
   }
 
@@ -192,7 +192,10 @@ export default class Polyline extends BasePlugin {
             style: `
                 stroke: ${this.params.color};
                 stroke-width: ${this.polylineStrokeWidth(polylineIndex)};
-                stroke-dasharray: ${this.computeDashArray(this.params.dashStyle, this.polylineStrokeWidth(polylineIndex))};
+                stroke-dasharray: ${this.computeDashArray(
+                  this.params.dashStyle,
+                  this.polylineStrokeWidth(polylineIndex),
+                )};
                 fill: ${this.params.fillColor};
                 opacity: ${this.params.opacity};
               `,

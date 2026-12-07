@@ -34,8 +34,171 @@
   </head>
   <body class="bg-body-tertiary">
     <main class="container-fluid py-4" style="max-width: 1320px">
+      <section class="card mb-4" aria-labelledby="replay-heading">
+        <h1 id="replay-heading" class="card-header h6 mb-0">
+          Construction replay
+        </h1>
+        <div class="card-body">
+          <p class="mb-3">
+            Press Replay drawing to animate the example in five seconds. You can
+            also select another drawing source, or draw in a canvas below to use
+            its construction history. Timing and motion are inferred from the
+            saved geometry.
+          </p>
+          <div class="d-flex flex-wrap gap-3 align-items-end mb-3">
+            <div>
+              <label class="form-label" for="replay-source"
+                >Drawing source</label
+              >
+              <select
+                id="replay-source"
+                class="form-select"
+                data-replay-control="source"
+              >
+                <option value="example">Example drawing</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="replay-duration"
+                >Duration (seconds)</label
+              >
+              <input
+                id="replay-duration"
+                data-replay-control="duration"
+                class="form-control"
+                type="number"
+                min="0.1"
+                step="0.1"
+                value="2"
+                required
+              />
+            </div>
+            <div>
+              <label class="form-label" for="replay-mode">Playback</label>
+              <select
+                id="replay-mode"
+                class="form-select"
+                data-replay-control="mode"
+              >
+                <option value="smooth">Smooth</option>
+                <option value="steps">Construction steps</option>
+              </select>
+            </div>
+            <button
+              id="replay-start"
+              data-replay-control="start"
+              class="btn btn-primary"
+              type="button"
+              disabled
+            >
+              Replay drawing
+            </button>
+            <button
+              id="replay-cancel"
+              data-replay-control="cancel"
+              class="btn btn-outline-secondary"
+              type="button"
+              disabled
+            >
+              Cancel replay
+            </button>
+          </div>
+          <p
+            id="replay-status"
+            class="mb-3"
+            role="status"
+            data-replay-control="status"
+          >
+            Loading example drawing…
+          </p>
+          <div id="replay" class="d-flex justify-content-center"></div>
+        </div>
+      </section>
+      <section class="card mb-4" aria-labelledby="contour-replay-heading">
+        <h2 id="contour-replay-heading" class="card-header h6 mb-0">
+          Path-integral contour: same drawing, different method
+        </h2>
+        <div class="card-body">
+          <p class="mb-3">
+            Two students finish with the same circle around the origin. For this
+            exercise, the student's drawing direction defines the orientation of
+            \(C\). Replay reveals whether the student went counterclockwise
+            \((+2\pi i)\) or clockwise \((-2\pi i)\) when evaluating \(\oint_C
+            dz/z\). The completed picture alone hides this difference.
+          </p>
+          <div class="d-flex flex-wrap gap-3 align-items-end mb-3">
+            <div>
+              <label class="form-label" for="contour-replay-source"
+                >Student submission</label
+              >
+              <select
+                id="contour-replay-source"
+                class="form-select"
+                data-replay-control="source"
+              >
+                <option value="example">Student A: counterclockwise</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="contour-replay-duration"
+                >Duration (seconds)</label
+              >
+              <input
+                id="contour-replay-duration"
+                data-replay-control="duration"
+                class="form-control"
+                type="number"
+                min="0.1"
+                step="0.1"
+                value="2"
+                required
+              />
+            </div>
+            <div>
+              <label class="form-label" for="contour-replay-mode"
+                >Playback</label
+              >
+              <select
+                id="contour-replay-mode"
+                class="form-select"
+                data-replay-control="mode"
+              >
+                <option value="smooth">Smooth</option>
+                <option value="steps">Construction steps</option>
+              </select>
+            </div>
+            <button
+              id="contour-replay-start"
+              data-replay-control="start"
+              class="btn btn-primary"
+              type="button"
+              disabled
+            >
+              Replay contour
+            </button>
+            <button
+              id="contour-replay-cancel"
+              data-replay-control="cancel"
+              class="btn btn-outline-secondary"
+              type="button"
+              disabled
+            >
+              Cancel replay
+            </button>
+          </div>
+          <p
+            id="contour-replay-status"
+            data-replay-control="status"
+            class="mb-3"
+            role="status"
+          >
+            Loading contour example…
+          </p>
+          <div id="contour-replay" class="d-flex justify-content-center"></div>
+        </div>
+      </section>
       <section class="card mb-4" aria-labelledby="question-heading">
-        <h1 id="question-heading" class="card-header h6 mb-0">Question</h1>
+        <h2 id="question-heading" class="card-header h6 mb-0">Question</h2>
         <div
           id="question"
           class="card-body d-flex justify-content-center"
@@ -66,6 +229,6 @@
       </section>
     </main>
     <script src="debugConfigs.js"></script>
-    <script src="pl-demo.js"></script>
+    <script type="module" src="pl-demo.js"></script>
   </body>
 </html>

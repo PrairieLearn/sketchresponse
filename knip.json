@@ -12,9 +12,15 @@
       "entry": [
         "debugConfigs.js",
         "pl-demo.js",
+        "tests/**/*.mjs",
         "lib/plugins/{axes,background,image}.js"
       ],
-      "project": ["*.js", "lib/**/*.js", "styles/**/*.{scss,sass}"],
+      "project": [
+        "*.{js,mjs}",
+        "lib/**/*.js",
+        "tests/**/*.mjs",
+        "styles/**/*.{scss,sass}"
+      ],
       "webpack": {
         "config": [
           "webpack.common.js",

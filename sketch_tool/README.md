@@ -85,6 +85,60 @@ You'll need to have [Node.js](http://nodejs.org) and npm (which is now packaged 
 
   You can change the target browsers of the build by modifying the [BrowserList](https://github.com/browserslist/browserslist) entry in [`package.json`](https://github.com/SketchResponse/sketchresponse/blob/master/sketch_tool/package.json). Currently the target is set to the last 2 versions of every major browser excluding IE.
 
+### Construction replay
+
+Replay a saved drawing in a **read-only** instance after its `ready` event:
+
+```js
+preview.setState(editor.getState());
+const playback = preview.replay({ durationMs: 5000, mode: 'smooth' });
+const result = await playback.finished;
+// result.status: 'completed', 'cancelled', or 'unavailable'
+// playback.cancel() restores the normal drawing immediately.
+```
+
+`durationMs` defaults to `5000`; `mode` is `'smooth'` (default) or `'steps'`.
+The duration must be a positive finite number. Calling `replay()` before `ready`
+or on an editable instance throws. Starting a new replay or calling `setState()`
+cancels the current playback. Rendering failures reject `finished` after restoring
+the normal drawing.
+
+Playback reconstructs the retained `$__history.undoStack`, including moves and
+deletions, without changing saved state, grading data, or undo/redo stacks.
+Pre-drawn content and solution overlays remain present. Longer strokes and moves
+receive more time; clicks and deletions receive a small fixed allowance. All
+steps together occupy the requested duration, with completion on the first
+animation frame at or after that duration, including after background-tab delays.
+
+Smooth playback progressively reveals strokes, interpolates edits where geometry
+corresponds, and fades discrete additions, deletions, and ambiguous replacements.
+Tag edits occur at construction boundaries. This is inferred motion, rather than
+a recording of pointer movement or original drawing speed. Discarded undo branches
+and the original use of undo/redo cannot be recovered. If there is no retained
+history, `finished` resolves with `{ status: 'unavailable', reason }` and the final
+drawing remains visible. Grading data alone does not contain construction order.
+
+The local demo opens with a saved example, ready to replay without drawing first.
+It includes duration and playback controls and a drawing-source selector for the
+example, Question, All tools, and Instructor labels canvases. The source follows
+the canvas you use; selecting Example drawing returns to the built-in example.
+
+The path-integral demo compares two saved submissions with the same completed
+circle and opposite traversal directions. In this exercise the drawing direction
+defines the orientation of the contour for ∮C dz/z, giving +2πi counterclockwise
+and −2πi clockwise. Replay exposes the method that the final picture hides.
+
+The controls and preview lifecycle live in `replay-demo.js`, independently of the
+page's editable canvases. `createReplayDemo(root, createView, options)` scopes its
+controls to the supplied root and defaults to `replay-example.json`. Additional
+instances can select an `exampleURL` and `exampleLabel`; saved alternatives connect
+through `registerSavedSource(id, label, url)` and editable canvases through
+`registerSource(id, label, sketch)`. The API adds no fields to the existing saved-data
+format.
+
+Run `npm test` for history/timing tests and `npm run test:browser` for Chromium and
+WebKit rendering tests (install browsers first with `npx playwright install chromium webkit`).
+
 ### Plugins
 
 They are located in the following [`directory`](https://github.com/SketchResponse/sketchresponse/tree/master/sketch_tool/lib/plugins/).

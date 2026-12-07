@@ -8,6 +8,14 @@ module.exports = merge(common, {
   devServer: {
     static: {
       directory: path.join(__dirname, '.'),
+      watch: {
+        ignored: [
+          '**/test-results/**',
+          '**/playwright-report/**',
+          '**/tests/**',
+          '**/dist/**',
+        ],
+      },
     },
   },
   module: {

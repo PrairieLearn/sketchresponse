@@ -1,3 +1,5 @@
+import createReplayDemo from './replay-demo.js';
+
 const config = {
   width: 800,
   height: 450,
@@ -56,7 +58,28 @@ function embed(target, id, options) {
   return new window.sketchresponse.default(container, id, options);
 }
 
-embed('question', 'question', { ...config });
+const question = embed('question', 'question', { ...config });
+const replayDemo = createReplayDemo(
+  document.querySelector('[aria-labelledby="replay-heading"]'),
+  (id, options) => embed('replay', id, options),
+);
+replayDemo.registerSource('question', 'Question', question);
+const contourDemo = createReplayDemo(
+  document.querySelector('[aria-labelledby="contour-replay-heading"]'),
+  (id, options) => embed('contour-replay', `contour-${id}`, options),
+  {
+    exampleURL: new URL(
+      './replay-contour-counterclockwise.json',
+      import.meta.url,
+    ),
+    exampleLabel: 'Student A: counterclockwise',
+  },
+);
+contourDemo.registerSavedSource(
+  'clockwise',
+  'Student B: clockwise',
+  new URL('./replay-contour-clockwise.json', import.meta.url),
+);
 const submission = embed('submission', 'submission', {
   ...config,
   readonly: true,
@@ -91,16 +114,23 @@ const submission = embed('submission', 'submission', {
   },
 });
 
-embed('all-tools', 'all-tools', {
+const allTools = embed('all-tools', 'all-tools', {
   ...window.loadConfig('allPlugins'),
   width: config.width,
   height: config.height,
 });
 
-embed(
+const instructorLabels = embed(
   'instructor-labels',
   'instructor-labels',
   window.loadConfig('instructorLabels'),
+);
+
+replayDemo.registerSource('all-tools', 'All tools', allTools);
+replayDemo.registerSource(
+  'instructor-labels',
+  'Instructor labels',
+  instructorLabels,
 );
 
 submission.messageBus.on('ready', () => {

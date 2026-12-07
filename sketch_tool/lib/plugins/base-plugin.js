@@ -131,6 +131,7 @@ export default class BasePlugin {
     Object.defineProperty(this.params, 'top', {
       get: () => this.app.svg.getBoundingClientRect().top,
     });
+    app.registerReplayPlugin?.(this);
   }
 
   static generateDefaultParams(defaultParams, params) {
@@ -347,7 +348,7 @@ export default class BasePlugin {
   }
 
   computeDashArray(dashStyle, strokeWidth) {
-    const scale = strokeWidth ** 0.6; // seems about right perceptually
+    const scale = parseFloat(strokeWidth) ** 0.6; // accepts widths such as "2px"
     switch (dashStyle) {
       case 'dashed':
         return 5 * scale + ',' + 3 * scale;
