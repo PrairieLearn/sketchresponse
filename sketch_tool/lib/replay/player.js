@@ -2,11 +2,10 @@ export default function playTimeline(
   timeline,
   view,
   {
-    mode,
     requestFrame = requestAnimationFrame,
     cancelFrame = cancelAnimationFrame,
     now = () => performance.now(),
-  },
+  } = {},
 ) {
   let frame;
   let settled = false;
@@ -39,18 +38,14 @@ export default function playTimeline(
       }
       while (elapsed >= timeline.steps[index].end) index++;
       const step = timeline.steps[index];
-      view.renderStep(
-        step,
-        (elapsed - step.start) / (step.end - step.start),
-        mode,
-      );
+      view.renderStep(step, (elapsed - step.start) / (step.end - step.start));
       frame = requestFrame(tick);
     } catch (error) {
       finish('error', error);
     }
   };
   try {
-    view.renderStep(timeline.steps[0], 0, mode);
+    view.renderStep(timeline.steps[0], 0);
     started = now();
     frame = requestFrame(tick);
   } catch (error) {

@@ -16,7 +16,7 @@ function equal(a, b) {
   );
 }
 
-export function splitShapes(name, state = []) {
+function splitShapes(name, state = []) {
   if (name === 'line-segment') {
     const shapes = [];
     for (let index = 0; index < state.length; index += 2) {

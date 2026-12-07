@@ -20,7 +20,6 @@ export default function createReplayDemo(
   const cancelButton = control('cancel');
   const status = control('status');
   const duration = control('duration');
-  const mode = control('mode');
   const selector = control('source');
   const sources = new Map();
   const views = new Map();
@@ -96,7 +95,6 @@ export default function createReplayDemo(
     if (!view) return;
     const playback = view.replay({
       durationMs: Number(duration.value) * 1000,
-      mode: mode.value,
     });
     active = playback;
     cancelButton.disabled = false;

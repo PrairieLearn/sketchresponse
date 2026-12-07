@@ -37,12 +37,12 @@ test('uses elapsed time, crosses step boundaries, and completes on the first eli
   const playback = playTimeline(
     timeline,
     { renderStep: (...args) => renders.push(args), destroy: () => destroyed++ },
-    { ...scheduler, mode: 'smooth' },
+    scheduler,
   );
   scheduler.tick(500);
-  assert.deepEqual(renders.at(-1), [timeline.steps[0], 0.5, 'smooth']);
+  assert.deepEqual(renders.at(-1), [timeline.steps[0], 0.5]);
   scheduler.tick(3000);
-  assert.deepEqual(renders.at(-1), [timeline.steps[1], 0.5, 'smooth']);
+  assert.deepEqual(renders.at(-1), [timeline.steps[1], 0.5]);
   scheduler.tick(4999);
   assert.equal(destroyed, 0);
   scheduler.tick(5010);
@@ -57,7 +57,7 @@ test('cancellation is immediate and idempotent', async () => {
   const playback = playTimeline(
     timeline,
     { renderStep: () => {}, destroy: () => destroyed++ },
-    { ...scheduler, mode: 'steps' },
+    scheduler,
   );
   playback.cancel();
   playback.cancel();
@@ -73,7 +73,7 @@ test('a background-tab delay completes directly without accumulating timer drift
   const playback = playTimeline(
     timeline,
     { renderStep: () => renders++, destroy: () => {} },
-    { ...scheduler, mode: 'smooth' },
+    scheduler,
   );
   scheduler.tick(60000);
   assert.equal((await playback.finished).status, 'completed');
@@ -95,7 +95,7 @@ test('rendering errors restore the normal view and reject completion', async () 
         destroyed = true;
       },
     },
-    { ...scheduler, mode: 'smooth' },
+    scheduler,
   );
   const rejected = assert.rejects(playback.finished, error);
   scheduler.tick(100);

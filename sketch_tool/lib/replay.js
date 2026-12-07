@@ -7,13 +7,11 @@ export default class ReplayManager {
     this.sketch = sketch;
   }
 
-  replay({ durationMs = 5000, mode = 'smooth' } = {}) {
+  replay({ durationMs = 5000 } = {}) {
     if (!Number.isFinite(durationMs) || durationMs <= 0)
       throw new RangeError(
         'Replay durationMs must be a positive finite number.',
       );
-    if (mode !== 'smooth' && mode !== 'steps')
-      throw new TypeError('Replay mode must be "smooth" or "steps".');
     if (!this.sketch.config.readonly)
       throw new Error('Replay requires a read-only SketchResponse view.');
     this.active?.cancel();
@@ -46,7 +44,7 @@ export default class ReplayManager {
     const view = new ReplayView(
       plugins.filter((plugin) => changedIDs.has(plugin.id)),
     );
-    const controller = playTimeline(timeline, view, { mode });
+    const controller = playTimeline(timeline, view);
     this.active = controller;
     const clear = () => {
       if (this.active === controller) this.active = undefined;

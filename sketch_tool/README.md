@@ -91,14 +91,14 @@ Replay a saved drawing in a **read-only** instance after its `ready` event:
 
 ```js
 preview.setState(editor.getState());
-const playback = preview.replay({ durationMs: 5000, mode: 'smooth' });
+const playback = preview.replay({ durationMs: 5000 });
 const result = await playback.finished;
 // result.status: 'completed', 'cancelled', or 'unavailable'
 // playback.cancel() restores the normal drawing immediately.
 ```
 
-`durationMs` defaults to `5000`; `mode` is `'smooth'` (default) or `'steps'`.
-The duration must be a positive finite number. Calling `replay()` before `ready`
+`durationMs` defaults to `5000` and must be a positive finite number.
+Calling `replay()` before `ready`
 or on an editable instance throws. Starting a new replay or calling `setState()`
 cancels the current playback. Rendering failures reject `finished` after restoring
 the normal drawing.

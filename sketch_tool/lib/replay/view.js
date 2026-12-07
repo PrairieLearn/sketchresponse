@@ -2,7 +2,7 @@ import { EventEmitter } from 'events';
 import deepCopy from '../util/deep-copy.js';
 import z from '../util/zdom.js';
 import { clearHostMathTag } from '../util/host-math-tag.js';
-import { interpolateShape, shapeState, splitShapes } from './timeline.js';
+import { interpolateShape, shapeState } from './timeline.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 let nextMaskID = 0;
@@ -176,18 +176,10 @@ export default class ReplayView {
     if (error) throw error;
   }
 
-  prepare(step, mode) {
+  prepare(step) {
     this.clear();
     this.animations = [];
     for (const layer of this.layers) {
-      if (mode === 'steps') {
-        for (const shape of splitShapes(
-          layer.source.params.name,
-          step.before[layer.source.id],
-        ))
-          this.createShape(layer, shape);
-        continue;
-      }
       const { transitions } = step.changes.find(
         (change) => change.id === layer.source.id,
       );
@@ -224,11 +216,10 @@ export default class ReplayView {
     }
   }
 
-  renderStep(step, progress, mode) {
-    if (this.step !== step || this.mode !== mode) {
-      this.prepare(step, mode);
+  renderStep(step, progress) {
+    if (this.step !== step) {
+      this.prepare(step);
       this.step = step;
-      this.mode = mode;
     }
     for (const animate of this.animations) animate(progress);
   }

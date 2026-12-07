@@ -40,10 +40,10 @@
         </h1>
         <div class="card-body">
           <p class="mb-3">
-            Press Replay drawing to animate the example in five seconds. You can
-            also select another drawing source, or draw in a canvas below to use
-            its construction history. Timing and motion are inferred from the
-            saved geometry.
+            Press Replay drawing to animate the example over the selected
+            duration. You can also select another drawing source, or draw in a
+            canvas below to use its construction history. Timing and motion are
+            inferred from the saved geometry.
           </p>
           <div class="d-flex flex-wrap gap-3 align-items-end mb-3">
             <div>
@@ -72,17 +72,6 @@
                 value="2"
                 required
               />
-            </div>
-            <div>
-              <label class="form-label" for="replay-mode">Playback</label>
-              <select
-                id="replay-mode"
-                class="form-select"
-                data-replay-control="mode"
-              >
-                <option value="smooth">Smooth</option>
-                <option value="steps">Construction steps</option>
-              </select>
             </div>
             <button
               id="replay-start"
@@ -153,19 +142,6 @@
                 value="2"
                 required
               />
-            </div>
-            <div>
-              <label class="form-label" for="contour-replay-mode"
-                >Playback</label
-              >
-              <select
-                id="contour-replay-mode"
-                class="form-select"
-                data-replay-control="mode"
-              >
-                <option value="smooth">Smooth</option>
-                <option value="steps">Construction steps</option>
-              </select>
             </div>
             <button
               id="contour-replay-start"

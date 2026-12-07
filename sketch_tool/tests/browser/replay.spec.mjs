@@ -245,37 +245,30 @@ test('replays mixed grouped tools, movement, deletions, and tag edits while pres
   ).toBe(true);
 });
 
-test('step playback holds each construction frame until its boundary', async ({
-  page,
-}) => {
-  const states = [
-    { point: [] },
-    { point: [point(50)] },
-    { point: [point(50), point(100)] },
-  ];
+test('replay smoothly interpolates construction changes', async ({ page }) => {
+  const states = [{ point: [point(50)] }, { point: [point(150)] }];
   await mount(page, fixture(states, [tools[0]]));
   await page.clock.install();
   await page.evaluate(() => {
     window.playback = window.testSketch.replay({
       durationMs: 1000,
-      mode: 'steps',
     });
   });
-  await page.clock.runFor(400);
-  await expect(
-    page.locator('#test-replay-si-canvas [data-si-replay] circle.point'),
-  ).toHaveCount(0);
-  await page.clock.runFor(200);
-  await expect(
-    page.locator('#test-replay-si-canvas [data-si-replay] circle.point'),
-  ).toHaveCount(1);
-  await page.clock.runFor(420);
+  await page.clock.runFor(500);
+  const x = Number(
+    await page
+      .locator('#test-replay-si-canvas [data-si-replay] circle.point')
+      .getAttribute('cx'),
+  );
+  expect(x).toBeGreaterThan(95);
+  expect(x).toBeLessThan(105);
+  await page.clock.runFor(520);
   expect(await page.evaluate(() => window.playback.finished)).toEqual({
     status: 'completed',
   });
-  await expect(page.locator('#test-replay-si-canvas circle.point')).toHaveCount(
-    2,
-  );
+  await expect(
+    page.locator('#test-replay-si-canvas circle.point'),
+  ).toHaveAttribute('cx', '150');
 });
 
 test('cancellation, restarting, and loading new state restore the normal drawing', async ({
@@ -431,7 +424,7 @@ test('validates options and requires a ready read-only view', async ({
       for (const options of [
         { durationMs: 0 },
         { durationMs: Infinity },
-        { mode: 'unknown' },
+        { durationMs: NaN },
       ]) {
         try {
           window.testSketch.replay(options);
@@ -470,7 +463,7 @@ test('validates options and requires a ready read-only view', async ({
   ).toEqual([
     'Replay durationMs must be a positive finite number.',
     'Replay durationMs must be a positive finite number.',
-    'Replay mode must be "smooth" or "steps".',
+    'Replay durationMs must be a positive finite number.',
     'Replay requires a read-only SketchResponse view.',
     'Cannot replay before SketchResponse is ready.',
   ]);
@@ -480,7 +473,10 @@ test('the default demo replays its example with no drawing or source selection',
   page,
 }) => {
   await expect(page.locator('#replay-source')).toHaveValue('example');
-  await expect(page.locator('#replay-duration')).toHaveValue('5');
+  const durationMs =
+    Number(await page.locator('#replay-duration').inputValue()) * 1000;
+  expect(durationMs).toBeGreaterThan(0);
+  await expect(page.locator('[data-replay-control="mode"]')).toHaveCount(0);
   await expect(
     page.locator('#replay-example-si-canvas path.spline:not([d=""])'),
   ).toHaveCount(1);
@@ -489,7 +485,7 @@ test('the default demo replays its example with no drawing or source selection',
   await expect(page.locator('#replay-status')).toHaveText(
     'Replaying construction…',
   );
-  await page.clock.runFor(5010);
+  await page.clock.runFor(durationMs + 32);
   await expect(page.locator('#replay-status')).toHaveText('Replay complete.');
   await expect(
     page.locator('#replay-example-si-canvas circle.point'),
@@ -537,7 +533,10 @@ test('contour submissions finish with the same circle but replay in opposite dir
       return { x, y, width, height, length: element.getTotalLength() };
     });
   const initial = await geometry(firstPath);
-  await page.clock.install();
+  const durationMs =
+    Number(await page.locator('#contour-replay-duration').inputValue()) * 1000;
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));
 
   for (const [source, canvas, upper] of [
     ['example', 'contour-replay-example', true],
@@ -557,7 +556,7 @@ test('contour submissions finish with the same circle but replay in opposite dir
     await expect(page.locator('#contour-replay-status')).toHaveText(
       'Replaying construction…',
     );
-    await page.clock.runFor(1250);
+    await page.clock.runFor(durationMs / 4);
     const tip = await page
       .locator(`#${canvas}-si-canvas [data-si-replay="contour-path"] mask path`)
       .evaluate((path) => {
@@ -571,7 +570,7 @@ test('contour submissions finish with the same circle but replay in opposite dir
     expect(tip.x).toBeLessThan(400);
     if (upper) expect(tip.y).toBeLessThan(100);
     else expect(tip.y).toBeGreaterThan(350);
-    await page.clock.runFor(3800);
+    await page.clock.runFor((durationMs * 3) / 4 + 32);
     await expect(page.locator('#contour-replay-status')).toHaveText(
       'Replay complete.',
     );
