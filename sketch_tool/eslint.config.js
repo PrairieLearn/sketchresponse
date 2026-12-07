@@ -31,6 +31,11 @@ module.exports = [
     },
   },
   {
+    files: ['playwright.config.mjs'],
+    languageOptions: { globals: globals.node },
+  },
+  { ignores: ['dist/**', 'test-results/**', 'playwright-report/**'] },
+  {
     files: ['debugConfigs.js'],
     languageOptions: {
       sourceType: 'script',

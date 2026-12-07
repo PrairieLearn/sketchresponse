@@ -10,6 +10,7 @@ import GradeableManager from './gradeable-manager';
 import StateManager from './state-manager';
 import HistoryManager from './history-manager';
 import ElementManager from './element-manager';
+import ReplayManager from './replay';
 import deepCopy from './util/deep-copy';
 
 import Toolbar from './toolbar';
@@ -79,17 +80,34 @@ export default class SketchInput {
   }
 
   init(plugins) {
+    this.replayPlugins = [];
     this.el.style.setProperty('--si-width', `${this.params.width}px`);
     this.el.innerHTML = `
-      <menu id="${this.id}-si-toolbar" class="si-toolbar${this.params.readonly ? ' disable' : ''}"></menu>
-      <svg id="${this.id}-si-canvas" class="si-canvas" touch-action="none" viewBox="0 0 ${this.params.width} ${this.params.height}" width="${this.params.width}" height="${this.params.height}">
+      <menu id="${this.id}-si-toolbar" class="si-toolbar${
+        this.params.readonly ? ' disable' : ''
+      }"></menu>
+      <svg id="${
+        this.id
+      }-si-canvas" class="si-canvas" touch-action="none" viewBox="0 0 ${
+        this.params.width
+      } ${this.params.height}" width="${this.params.width}" height="${
+        this.params.height
+      }">
         <rect width="100%" height="100%" fill="#F0F0F0" />
-        <rect x="${this.config.safetyBuffer}" y="${this.config.safetyBuffer}" width="${this.config.width - 2 * this.config.safetyBuffer}" height="${this.config.height - 2 * this.config.safetyBuffer}" fill="white" />
+        <rect x="${this.config.safetyBuffer}" y="${
+          this.config.safetyBuffer
+        }" width="${this.config.width - 2 * this.config.safetyBuffer}" height="${
+          this.config.height - 2 * this.config.safetyBuffer
+        }" fill="white" />
       </svg>
       <div id="${this.id}-si-help" class="si-help" data-visible="false">
-        <div role="dialog" class="si-dialog" aria-labelledby="${this.id}-help-heading">
+        <div role="dialog" class="si-dialog" aria-labelledby="${
+          this.id
+        }-help-heading">
           <header>
-            <h1 id="${this.id}-help-heading">How to use the sketching editor</h1>
+            <h1 id="${
+              this.id
+            }-help-heading">How to use the sketching editor</h1>
             <button type="button" class="si-help-close" aria-label="Close help">×</button>
           </header>
           <p>
@@ -152,6 +170,7 @@ export default class SketchInput {
       registerState: (entry) => this.messageBus.emit('registerState', entry),
       registerGradeable: (entry) =>
         this.messageBus.emit('registerGradeable', entry),
+      registerReplayPlugin: (plugin) => this.replayPlugins.push(plugin),
       registerToolbarItem: (entry) =>
         this.messageBus.emit('registerToolbarItem', entry),
       addUndoPoint: () => this.messageBus.emit('addUndoPoint'),
@@ -352,7 +371,8 @@ export default class SketchInput {
     */
 
     const messageBus = this.messageBus;
-    this.el.addEventListener('keydown', function (event) {
+    this.el.addEventListener('keydown', (event) => {
+      if (this.params.readonly) return;
       if ((event.ctrlKey || event.metaKey) && event.key === 'z') {
         event.preventDefault();
         messageBus.emit('undo');
@@ -464,13 +484,25 @@ export default class SketchInput {
       this.app.addUndoPoint();
     });
 
-    if (this.initialState) this.messageBus.emit('loadInitialState');
+    if (this.initialState)
+      this.messageBus.emit(
+        'loadInitialState',
+        Boolean(this.initialState.$__history),
+      );
 
+    this.replayManager = new ReplayManager(this);
     this.messageBus.emit('ready');
   }
 
   setState(state) {
+    this.replayManager?.cancel();
     return this.stateManager.setState(state);
+  }
+
+  replay(options) {
+    if (!this.replayManager)
+      throw new Error('Cannot replay before SketchResponse is ready.');
+    return this.replayManager.replay(options);
   }
 
   getState() {

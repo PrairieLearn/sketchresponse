@@ -1,0 +1,209 @@
+{
+  "apiVersion": "0.1",
+  "meta": {
+    "config": {
+      "width": 750,
+      "height": 450,
+      "xrange": [-2.5, 2.5],
+      "yrange": [-1.5, 1.5],
+      "readonly": true,
+      "plugins": [
+        {
+          "name": "axes",
+          "id": "contour-axes"
+        },
+        {
+          "name": "freeform",
+          "id": "contour-path",
+          "color": "#7b1fa2",
+          "strokeWidth": 3
+        },
+        {
+          "name": "point",
+          "id": "contour-origin",
+          "color": "#444444",
+          "size": 6,
+          "tag": {
+            "xoffset": 12,
+            "yoffset": 18,
+            "align": "start"
+          }
+        },
+        {
+          "name": "point",
+          "id": "contour-start",
+          "color": "#d17b0f",
+          "size": 10,
+          "tag": {
+            "xoffset": 12,
+            "yoffset": -12,
+            "align": "start"
+          }
+        },
+        {
+          "name": "point",
+          "id": "contour-label",
+          "color": "#7b1fa2",
+          "size": 0,
+          "tag": {
+            "xoffset": 0,
+            "yoffset": 0,
+            "align": "start"
+          }
+        }
+      ]
+    },
+    "dataVersions": {
+      "contour-path": "0.1",
+      "contour-origin": "0.1",
+      "contour-start": "0.1",
+      "contour-label": "0.1",
+      "$__history": "0.1"
+    }
+  },
+  "data": {
+    "contour-path": [
+      [
+        {
+          "x": 525,
+          "y": 225
+        },
+        {
+          "x": 525,
+          "y": 307.8427
+        },
+        {
+          "x": 457.8427,
+          "y": 375
+        },
+        {
+          "x": 375,
+          "y": 375
+        },
+        {
+          "x": 292.1573,
+          "y": 375
+        },
+        {
+          "x": 225,
+          "y": 307.8427
+        },
+        {
+          "x": 225,
+          "y": 225
+        },
+        {
+          "x": 225,
+          "y": 142.1573
+        },
+        {
+          "x": 292.1573,
+          "y": 75
+        },
+        {
+          "x": 375,
+          "y": 75
+        },
+        {
+          "x": 457.8427,
+          "y": 75
+        },
+        {
+          "x": 525,
+          "y": 142.1573
+        },
+        {
+          "x": 525,
+          "y": 225
+        }
+      ]
+    ],
+    "contour-origin": [
+      {
+        "x": 375,
+        "y": 225,
+        "tag": "z = 0"
+      }
+    ],
+    "contour-start": [
+      {
+        "x": 525,
+        "y": 225,
+        "tag": "Start / finish"
+      }
+    ],
+    "contour-label": [
+      {
+        "x": 255,
+        "y": 90,
+        "tag": "C"
+      }
+    ],
+    "$__history": {
+      "undoStack": [
+        {
+          "contour-path": {
+            "0": [
+              [
+                {
+                  "x": 525,
+                  "y": 225
+                },
+                {
+                  "x": 525,
+                  "y": 307.8427
+                },
+                {
+                  "x": 457.8427,
+                  "y": 375
+                },
+                {
+                  "x": 375,
+                  "y": 375
+                },
+                {
+                  "x": 292.1573,
+                  "y": 375
+                },
+                {
+                  "x": 225,
+                  "y": 307.8427
+                },
+                {
+                  "x": 225,
+                  "y": 225
+                },
+                {
+                  "x": 225,
+                  "y": 142.1573
+                },
+                {
+                  "x": 292.1573,
+                  "y": 75
+                },
+                {
+                  "x": 375,
+                  "y": 75
+                },
+                {
+                  "x": 457.8427,
+                  "y": 75
+                },
+                {
+                  "x": 525,
+                  "y": 142.1573
+                },
+                {
+                  "x": 525,
+                  "y": 225
+                }
+              ]
+            ],
+            "_t": "a"
+          }
+        }
+      ],
+      "redoStack": []
+    }
+  }
+}

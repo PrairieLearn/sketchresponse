@@ -78,6 +78,8 @@ target/
 # front-end build
 static/sketch_tool_dist/
 node_modules/
+test-results/
+playwright-report/
 
 # uv / venv
 .venv/

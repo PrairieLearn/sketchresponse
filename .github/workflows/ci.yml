@@ -54,6 +54,27 @@ jobs:
       - name: Check for unused code and dependencies
         run: npm run knip
 
+      - name: Test replay history and timing
+        run: npm test --workspace sketch_tool
+
+  test-js-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install browser test dependencies
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Test replay rendering and demo
+        run: npm run test:browser --workspace sketch_tool
+
   test:
     runs-on: ubuntu-latest
     strategy:

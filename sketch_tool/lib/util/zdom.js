@@ -281,10 +281,22 @@ function renderCallback(targetEl) {
 z.render = function z_render(targetEl, ...children) {
   if (!targetEl.__zPending__) {
     // Note: RAF is async, so __zPending__ is set below before renderCallback executes
-    window.requestAnimationFrame(renderCallback.bind(null, targetEl));
+    targetEl.__zFrame__ = window.requestAnimationFrame(() => {
+      targetEl.__zFrame__ = null;
+      renderCallback(targetEl);
+    });
   }
 
   targetEl.__zPending__ = new ZNodeCollection(...children);
+};
+
+// Playback needs committed geometry for SVG path measurement and masking in
+// the current animation frame. Ordinary editor rendering remains batched.
+z.flush = function z_flush(targetEl) {
+  if (!targetEl.__zPending__) return;
+  window.cancelAnimationFrame(targetEl.__zFrame__);
+  targetEl.__zFrame__ = null;
+  renderCallback(targetEl);
 };
 
 export default z;
